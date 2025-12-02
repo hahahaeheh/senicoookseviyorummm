@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4. Ayımız Kutlu Olsun ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #ff8fb3, #ffd1e6);
+  overflow-x: hidden;
+}
+
+h2 {
+  color: #ff0055;
+  text-align: center;
+  font-size: 26px;
+}
+
+section {
+  background: white;
+  margin: 20px;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.15);
+  animation: fade 1s ease;
+}
+
+@keyframes fade {
+  from {opacity: 0; transform: translateY(20px);} 
+  to {opacity: 1; transform: translateY(0);} 
+}
+
+#intro {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  background: linear-gradient(135deg, #ff045f, #ff85b8);
+  cursor: pointer;
+  padding: 20px;
+}
+#intro h1 {
+  font-size: 40px;
+  text-shadow: 0 0 25px white;
+}
+#intro p { font-size: 18px; }
+
+.btn {
+  width: 100%;
+  background: #ff3877;
+  color: white;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-size: 17px;
+  margin-top: 10px;
+  transition: 0.2s;
+}
+.btn:hover { background: #ff0055; }
+
+.heart {
+  position: fixed;
+  top: -20px;
+  color: #ff1e5c;
+  font-size: 22px;
+  animation: fall 4s linear forwards;
+  opacity: 0.8;
+}
+@keyframes fall { to { transform: translateY(110vh); opacity: 0;} }
+
+@media(max-width:500px){
+  h2 { font-size: 22px; }
+  .btn { font-size: 16px; }
+  #intro h1 { font-size: 32px; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2023/03/14/audio_4d84e9197e.mp3" type="audio/mpeg">
+</audio>
+
+<div id="intro" onclick="enterSite()">
+    <h1>Hoş geldin aşkım ❤️</h1>
+    <p>Bu siteyi senin için hazırladım… İçeri girdiğinde sana özel uzun bir mesaj okuyacaksın. Hazırsan dokun 💗</p>
+</div>
+
+<div id="main" style="display:none;">
+
+<section>
+<h2>📅 Zaman Tünelimiz</h2>
+<div><b>4 Temmuz:</b> Tanıştığımız gün... kalbimde bir kıvılcım oldu.</div>
+<div><b>24 Ağustos:</b> Konuşmaya başladık… gittikçe daha çok benimsin.</div>
+<div><b>18 Ekim:</b> İlk buluşmamız… dünyanın en güzel anıydı.</div>
+<div><b>Bugün:</b> 4 ay doldu… ve ben sana daha da aşık oldum. ❤️</div>
+</section>
+
+<section>
+<h2>💞 Aşk Testi</h2>
+<p style="text-align:center;">Gerçek duygularına göre cevapla sevgilim 💗</p>
+
+<div id="scoreBox" style="font-size:18px;text-align:center;margin-bottom:12px;">Puan: 0</div>
+
+<b>1) Onu görünce gerçekten ne hissediyorsun?</b>
+<button class="btn" onclick="addScore(10)">Tatlı bir heyecan olur</button>
+<button class="btn" onclick="addScore(20)">Mutluluk patlaması yaşarım</button>
+<button class="btn" onclick="addScore(30)">Kalbim hızlanır</button>
+<button class="btn" onclick="addScore(40)">Sanki dünya durur… sadece o kalır</button>
+
+<b>2) Gün içinde onu ne sıklıkla düşünüyorsun?</b>
+<button class="btn" onclick="addScore(10)">Ara sıra aklıma gelir</button>
+<button class="btn" onclick="addScore(20)">Sık sık aklıma gelir</button>
+<button class="btn" onclick="addScore(30)">Sürekli aklımda</button>
+<button class="btn" onclick="addScore(40)">Aklımdan çıkmıyor…</button>
+
+<b>3) Onunla konuşamadığında ne hissediyorsun?</b>
+<button class="btn" onclick="addScore(10)">Pek bir şey hissetmem</button>
+<button class="btn" onclick="addScore(20)">Biraz eksik hissederim</button>
+<button class="btn" onclick="addScore(30)">Konuşmak isterim, özlerim</button>
+<button class="btn" onclick="addScore(40)">Resmen içimde boşluk olur</button>
+
+<b>4) Onun gelecekteki yerini nasıl görüyorsun?</b>
+<button class="btn" onclick="addScore(10)">Güzel bir ihtimal</button>
+<button class="btn" onclick="addScore(20)">Hayatımda özel biri</button>
+<button class="btn" onclick="addScore(30)">Geleceğimin parçası</button>
+<button class="btn" onclick="addScore(40)">Yanımda olmasını istediğim kişi</button>
+
+<b>5) Bir tartışmada ne yaparsın?</b>
+<button class="btn" onclick="addScore(10)">Biraz uzaklaşırım</button>
+<button class="btn" onclick="addScore(20)">Üzülürüm</button>
+<button class="btn" onclick="addScore(30)">Konuşup düzeltmek isterim</button>
+<button class="btn" onclick="addScore(40)">Onu kaybetme düşüncesi canımı yakar</button>
+
+<button class="btn" onclick="showResults()">Sonucu Göster</button>
+<div id="resultBox" style="display:none;margin-top:20px;padding:15px;border-radius:12px;color:white;font-size:18px;"></div>
+</section>
+
+<section>
+<h2>❤️ İlişki Yüzdemiz</h2>
+<button class="btn" onclick="calcLove()">Yüzdeyi Hesapla</button>
+<p id="percent" style="text-align:center;font-size:22px;margin-top:10px;"></p>
+</section>
+
+<section>
+<h2>💌 Sana Bir Mektup</h2>
+<button class="btn" onclick="openLetter()">Oku</button>
+<div id="letter" style="display:none;margin-top:15px;line-height:1.6;font-size:17px;">
+Sevgilim… <br><br>
+Seninle geçen bu 4 ay, hayatımın en huzurlu, en mutlu, en güzel zamanlarıydı. <br>
+Sen güldüğünde içimde çiçekler açıyor, sesini duyduğumda kalbim hızlanıyor. <br>
+Varlığın bana güç, mutluluk, aşk veriyor. <br><br>
+<b>Sen benim en güzel ihtimalim, en güzel duamsın. ❤️</b>
+</div>
+</section>
+
+<section>
+<h2>🎁 Sürpriz</h2>
+<button class="btn" onclick="openGift()">Aç</button>
+<div id="gift" style="display:none;text-align:center;font-size:20px;margin-top:15px;">
+💋 Bu siteyi hazırlayan biri sana deliler gibi aşık… <br><br>
+Ve şu an ekrana bir öpücük gönderiyor 😘💞
+</div>
+</section>
+
+</div>
+
+<script>
+function enterSite(){
+  document.getElementById("intro").style.display="none";
+  document.getElementById("main").style.display="block";
+  document.getElementById("music").play();
+}
+
+let score = 0;
+function addScore(x){
+  score += x;
+  document.getElementById("scoreBox").innerText = "Puan: " + score;
+}
+
+function showResults(){
+  let box = document.getElementById("resultBox");
+  box.style.display = "block";
+  if(score < 60){ box.style.background = "#ff7a7a"; box.innerHTML = "Aşk var ama biraz utangaçsın 😭❤️"; }
+  else if(score < 120){ box.style.background = "#ff3f7a"; box.innerHTML = "Kalbin kesinlikle ona ait ❤️"; }
+  else { box.style.background = "#ff006e"; box.innerHTML = "AŞIRI AŞK UYARISI 🔥🔥 Seni çok seviyor!"; }
+}
+
+function calcLove(){
+  let p = Math.floor(90 + Math.random() * 10);
+  document.getElementById("percent").innerText = "% " + p;
+}
+
+function openLetter(){ document.getElementById("letter").style.display="block"; }
+function openGift(){ document.getElementById("gift").style.display="block"; }
+
+setInterval(()=>{
+  const h = document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(20+Math.random()*20)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),4000);
+},350);
+</script>
+
+</body>
+</html>
